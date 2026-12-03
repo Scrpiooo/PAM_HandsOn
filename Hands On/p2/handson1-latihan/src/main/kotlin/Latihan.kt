@@ -1,3 +1,5 @@
+package com.itera.pam.p2
+
 import kotlinx.coroutines.*
 
 // Hands-on 1: Coroutines Dasar
@@ -17,12 +19,23 @@ suspend fun fetchUserPosts(userId: String): List<String> {
 
 fun main() = runBlocking {
     // TODO 1: Jalankan fetchUserProfile dan fetchUserPosts secara PARALEL dengan async
-    // TODO 2: Tunggu kedua hasil dengan await(), lalu tampilkan dengan println
-    // TODO 3: Ukur waktu eksekusi (harus mendekati 1000ms, bukan 1800ms)
+    val userProfile = async {
+        fetchUserProfile("123")
+    }
 
+    val userPosts = async {
+        fetchUserPosts("123")
+    }
+
+    // TODO 2: Tunggu kedua hasil dengan await(), lalu tampilkan dengan println
+    println(userProfile.await())
+    println("Posts: ${userPosts.await()}")
+
+    // TODO 3: Ukur waktu eksekusi (harus mendekati 1000ms, bukan 1800ms)
     val startTime = System.currentTimeMillis()
 
-    // Kode kamu di sini...
+    println(userProfile.await())
+    println("Posts: ${userPosts.await()}")
 
     val endTime = System.currentTimeMillis()
     println("Waktu: ${endTime - startTime}ms")

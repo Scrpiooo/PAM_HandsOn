@@ -1,3 +1,5 @@
+package com.itera.pam.p2
+
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.*
 import kotlin.random.Random
@@ -9,20 +11,18 @@ import kotlin.random.Random
 fun temperatureSensor(): Flow<Int> = flow {
     repeat(10) {
         delay(500)
-        val temp = Random.nextInt(20, 40) // Random 20-39°C
+        val temp = Random.nextInt(20, 40)
         emit(temp)
     }
 }
 
 fun main() = runBlocking {
-    // TODO: Gunakan operator flow untuk:
-    // 1. Filter suhu > 30°C saja
-    // 2. Transform (map) menjadi string warning, contoh:
-    //    "⚠️ WARNING: Suhu tinggi terdeteksi: 35°C"
-    // 3. Tampilkan setiap warning dengan collect
-
     temperatureSensor()
-        // .filter { ... }
-        // .map { ... }
-        // .collect { ... }
+        .filter { it > 30 }
+        .map { temp ->
+            "⚠️ WARNING: Suhu tinggi terdeteksi: ${temp}°C"
+        }
+        .collect { warning ->
+            println(warning)
+        }
 }
