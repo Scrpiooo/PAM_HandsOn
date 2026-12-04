@@ -20,11 +20,18 @@ import androidx.navigation.compose.rememberNavController
 @Composable
 fun Handson1Screen() {
     val navController = rememberNavController()
+        NavHost(
+            navController = navController,
+            startDestination = "home"
+        ) {
+            composable("home") {
+                HomeScreen(navController)
+            }
 
-    // TODO 1: Panggil NavHost(navController = navController, startDestination = "home") { ... }
-    // TODO 2: Di dalamnya, daftarkan composable("home") { HomeScreen(navController) }
-    // TODO 3: Daftarkan juga composable("detail") { DetailScreen(navController) }
-
+            composable("detail") {
+                DetailScreen(navController)
+            }
+        }
     Text(
         "Belum diimplementasikan — lengkapi TODO 1-3 di atas",
         modifier = Modifier.padding(16.dp)
@@ -35,8 +42,9 @@ fun Handson1Screen() {
 private fun HomeScreen(navController: NavHostController) {
     Column(modifier = Modifier.padding(16.dp)) {
         Text("Home Screen")
+
         Button(onClick = {
-            // TODO 4: Navigasi ke "detail" dengan navController.navigate("detail")
+            navController.navigate("detail")
         }) {
             Text("Buka Detail")
         }
@@ -47,8 +55,9 @@ private fun HomeScreen(navController: NavHostController) {
 private fun DetailScreen(navController: NavHostController) {
     Column(modifier = Modifier.padding(16.dp)) {
         Text("Detail Screen")
+
         Button(onClick = {
-            // TODO 5: Kembali ke layar sebelumnya dengan navController.popBackStack()
+            navController.popBackStack()
         }) {
             Text("< Kembali")
         }
