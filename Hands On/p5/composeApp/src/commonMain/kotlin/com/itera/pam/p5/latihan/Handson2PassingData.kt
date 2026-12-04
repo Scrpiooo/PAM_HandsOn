@@ -8,11 +8,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
-import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import androidx.navigation.navArgument
+import kotlinx.serialization.Serializable
+import androidx.navigation.toRoute
 
 // Hands-on 2: Passing Data via Arguments
 // Tugas: dari daftar item di Home, kirim `itemId` sebagai argumen route ke
@@ -26,33 +26,29 @@ private val daftarItem = listOf(
     Item(3, "Headphone"),
 )
 
+@Serializable
+data object HomeRoute
+
+@Serializable
+data class DetailRoute(val itemId: Int)
+
 @Composable
 fun Handson2Screen() {
     val navController = rememberNavController()
+
     NavHost(
         navController = navController,
-        startDestination = "home"
+        startDestination = HomeRoute
     ) {
-        composable("home") {
+        composable<HomeRoute> {
             HomeListScreen(navController)
         }
 
-        composable(
-            route = "detail/{itemId}",
-            arguments = listOf(
-                navArgument("itemId") {
-                    type = NavType.IntType
-                }
-            )
-        ) { backStackEntry ->
-            val itemId = backStackEntry.arguments?.getInt("itemId") ?: -1
-            DetailItemScreen(navController, itemId)
+        composable<DetailRoute> { backStackEntry ->
+            val route = backStackEntry.toRoute<DetailRoute>()
+            DetailItemScreen(navController, route.itemId)
         }
     }
-    Text(
-        "Belum diimplementasikan — lengkapi TODO 1-3 di atas",
-        modifier = Modifier.padding(16.dp)
-    )
 }
 
 @Composable
@@ -61,7 +57,7 @@ private fun HomeListScreen(navController: NavHostController) {
         Text("Daftar Item")
         daftarItem.forEach { item ->
             Button(onClick = {
-                navController.navigate("detail/${item.id}")
+                navController.navigate(DetailRoute(item.id))
             }) {
                 Text(item.nama)
             }
